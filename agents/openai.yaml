@@ -1,0 +1,5 @@
+interface:
+  display_name: "Discover Unknowns"
+  short_description: "Guided review of consequential unknowns"
+policy:
+  allow_implicit_invocation: false
