@@ -1,79 +1,54 @@
 ---
 name: discover-unknowns
-description: Review the consequential unknowns before costly or irreversible work, so expensive misunderstandings surface while they are still cheap. Use before a migration, a cross-file refactor, a hook change, a production step or any other work that is expensive to undo, or when the user asks for it by name.
+description: "Surface consequential unknowns before costly or irreversible work: calibrate depth, ground in the repo first, rank risks, and pick the cheapest probe before building."
 ---
 
 # Discover Unknowns
 
-Treat the prompt, specification, and plan as a map; treat the codebase, environment, and real constraints as the territory. Find the differences that could change the work, then use the cheapest useful probe to reduce them. The goal is not to predict everything, only to catch expensive misunderstandings early.
+Adapted from Thariq Shihipar (`@trq212`), [A Field Guide to Fable: Finding Your Unknowns](https://x.com/trq212/status/2073100352921215386) (July 3, 2026).
 
-## Calibrate the pass
+Treat the prompt and plan as the **map**; treat the codebase, runtime, and real constraints as the **territory**. Find the gaps that could change the work, then close them with the cheapest **probe** while mistakes are still cheap.
 
-Start in Light unless the consequence of being wrong calls for more. Choose the smallest mode that fits:
+## 1. Calibrate Mode (Start in Light)
 
-- **Light:** name up to three material assumptions and continue. Use for reversible, low-risk work; an obvious, reversible task gets Light and moves on. Stop after naming them and skip the mapping and checkpoint sections below.
-- **Standard:** inspect context, rank unknowns, resolve what can be resolved cheaply, and ask only decision-changing questions.
-- **Deep:** combine inspection, research, interview, prototypes, and explicit decision gates. Use for architecture, security, migrations, public contracts, costly implementation, or unfamiliar domains.
+Pick the smallest mode justified by the consequence of being wrong:
 
-Done when one mode is named and justified by the consequence of being wrong.
+| Mode | Fits when | Path |
+| :--- | :--- | :--- |
+| **`Light`** | Obvious, reversible, low-risk work (e.g. a small config or doc tweak) | **Bail early:** name up to 3 material assumptions in ≤ 5 lines and proceed. Skip steps 2 to 4. |
+| **`Standard`** | Normal features or changes with ambiguity or tacit taste | Run steps 2 to 4. Read [`references/probes.md`](references/probes.md). |
+| **`Deep`** | Migrations, URL/contract breaks, cross-file refactors, security, hooks, costly builds | Run steps 2 to 4 thoroughly. Read [`references/probes.md`](references/probes.md). |
 
-## Ground yourself first
+*Done when:* one mode is named with a one-line justification, and `Light` tasks have exited in ≤ 5 lines.
 
-Before questioning the user:
+## 2. Ground in the Territory
 
-1. Restate the intended outcome in one sentence.
-2. Identify the current phase: exploration, specification, planning, implementation, review, or handoff.
-3. Inspect available code, documents, prior decisions, references, tests, and environment state.
-4. Resolve discoverable facts with read-only investigation instead of asking the user.
-5. Note the user's relevant experience and what language or level of detail will help them decide.
+Before asking the user a single question, run read-only inspection on directly relevant paths:
+- Restate the intended outcome in one sentence and identify the current phase (exploration, spec, planning, implementation, review, handoff).
+- When a referenced directory holds ≤ 6 primary files, read **every** primary file.
+- Answer every discoverable fact from actual code, docs, prior decisions, git state, or tests. Evidence in the project outranks generic best practices.
+- Keep inspection scoped to the task; omit secrets, credentials, and unrelated private filenames.
 
-Evidence in the actual project outranks any generic best practice.
+*Done when:* every discoverable local fact has been read and only genuine decisions or external facts remain open.
 
-Done when every fact the project can answer has been read, and only genuine decisions remain open.
+## 3. Map Unknowns and Pick Probes
 
-## Map the unknowns
+**Read** [`references/probes.md`](references/probes.md) now, then:
+- Separate verified baseline facts from unknowns that could actually change the outcome (`known unknowns`, `unknown knowns`, `unknown unknowns`). Drop trivia.
+- Score surviving unknowns on the `1 to 3` scale (`impact × likelihood × cost of discovering late`).
+- Assign each ranked unknown its cheapest **probe** (or a stated reason it can wait).
 
-Separate verified baseline facts from unknowns that may affect the result:
+*Done when:* every surviving unknown carries a quadrant, a `1 to 3` rank, and either a concrete **probe** or a deferral reason.
 
-- **Known knowns:** stated requirements and verified project facts.
-- **Known unknowns:** recognized gaps that can be researched, measured, or decided.
-- **Unknown knowns:** tacit preferences or expertise the user will recognize when shown, but may struggle to specify upfront.
-- **Unknown unknowns:** overlooked constraints, prior work, failure modes, or possibilities neither side has considered yet.
+## 4. Emit Decision-Ready Checkpoint
 
-Rank each unknown on a quick 1-to-3 scale (1 = low, 2 = medium, 3 = high) for `impact if wrong × likelihood × cost of discovering late`. On ties, prioritize irreversible work, safety, architecture, public behavior, or data shape; drop trivia.
+Emit the compact 5-part checkpoint from [`references/probes.md`](references/probes.md) in the user's language (aim for **one crisp screen**). Single source of truth: put each verified fact once under **Grounded**, never duplicated under assumptions.
 
-Done when every surviving unknown carries a class and a rank.
+- When interviewing, ask **one** decision-changing question at a time (or present a tight numbered cap of top 3 to 5 if async) and state what the answer changes.
+- Proceed independently where evidence is sufficient and reversible; stop when a missing choice changes scope, architecture, public contracts, risk, or taste.
 
-## Choose the cheapest probe
+*Done when:* all 5 checkpoint sections are populated, the next action is one named step, and zero costly/irreversible writes have been executed.
 
-Match the probe to the type of uncertainty:
+## 5. Once Work Starts
 
-- **Blindspot pass:** inspect the project and domain for hidden constraints, existing conventions, prior art, failure modes, and a higher achievable quality bar.
-- **Targeted research:** answer factual known unknowns from primary sources or the repository.
-- **Interview:** ask one decision-changing question at a time (cap at the top 3 to 5 unless the user wants to go deeper). Explain briefly what the answer will change.
-- **Prototype or variants:** expose tacit preferences with cheap, disposable alternatives before wiring real behavior. Prefer clearly different directions over cosmetic variations.
-- **Reference comparison:** examine source code, products, documents, screenshots, or examples that embody the desired semantics.
-- **Small experiment:** test a risky assumption in isolation before committing to the full design.
-- **Implementation plan:** surface likely-to-change decisions first; place mechanical work later.
-
-Where recognition is easier than description, offer an artifact the user can react to instead of an abstract question.
-
-Done when every ranked unknown has a chosen probe or a stated reason it can wait.
-
-## Produce a decision-ready checkpoint
-
-Before costly implementation, present a compact checkpoint:
-
-1. **Grounded:** facts supported by the project or sources.
-2. **Needs a decision now:** unresolved choices that materially change the work.
-3. **Safe assumption:** reversible assumptions you recommend making, with their consequence.
-4. **Deferred:** unknowns that do not need resolution yet.
-5. **Next probe or action:** the cheapest way forward.
-
-Proceed on your own where the evidence is sufficient and the action is safely reversible. Stop for user input when a missing choice would materially change scope, architecture, risk, or the intended experience.
-
-Done when all five sections are filled and the next action is a single named step.
-
-## Once work starts
-
-Discovery during implementation, closing the loop afterwards, and the prompt patterns the user can reach for are in [`IMPLEMENTATION.md`](IMPLEMENTATION.md). Read it as soon as the checkpoint turns into work. If `IMPLEMENTATION.md` is not attached (plain-text chat), track only assumption-breaking discoveries during execution and summarize resolved vs. open unknowns at handoff.
+Read [`IMPLEMENTATION.md`](IMPLEMENTATION.md) as soon as the checkpoint turns into implementation. If `IMPLEMENTATION.md` is not attached (plain-text chat), track only assumption-breaking discoveries during work and summarize resolved vs. open unknowns at handoff.
