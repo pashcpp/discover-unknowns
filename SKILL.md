@@ -11,7 +11,7 @@ Treat the prompt, specification, and plan as a map; treat the codebase, environm
 
 Start in Light unless the consequence of being wrong calls for more. Choose the smallest mode that fits:
 
-- **Light:** name up to three material assumptions and continue. Use for reversible, low-risk work; an obvious, reversible task gets Light and moves on.
+- **Light:** name up to three material assumptions and continue. Use for reversible, low-risk work; an obvious, reversible task gets Light and moves on. Stop after naming them and skip the mapping and checkpoint sections below.
 - **Standard:** inspect context, rank unknowns, resolve what can be resolved cheaply, and ask only decision-changing questions.
 - **Deep:** combine inspection, research, interview, prototypes, and explicit decision gates. Use for architecture, security, migrations, public contracts, costly implementation, or unfamiliar domains.
 
@@ -33,14 +33,14 @@ Done when every fact the project can answer has been read, and only genuine deci
 
 ## Map the unknowns
 
-Classify only the unknowns that may affect the result:
+Separate verified baseline facts from unknowns that may affect the result:
 
 - **Known knowns:** stated requirements and verified project facts.
 - **Known unknowns:** recognized gaps that can be researched, measured, or decided.
 - **Unknown knowns:** tacit preferences or expertise the user will recognize when shown, but may struggle to specify upfront.
 - **Unknown unknowns:** overlooked constraints, prior work, failure modes, or possibilities neither side has considered yet.
 
-Rank each candidate by `impact if wrong × likelihood × cost of discovering late`. Lead with items that may change architecture, public behavior, data shape, safety, irreversible work, or user experience; drop trivia.
+Rank each unknown on a quick 1-to-3 scale (1 = low, 2 = medium, 3 = high) for `impact if wrong × likelihood × cost of discovering late`. On ties, prioritize irreversible work, safety, architecture, public behavior, or data shape; drop trivia.
 
 Done when every surviving unknown carries a class and a rank.
 
@@ -50,7 +50,7 @@ Match the probe to the type of uncertainty:
 
 - **Blindspot pass:** inspect the project and domain for hidden constraints, existing conventions, prior art, failure modes, and a higher achievable quality bar.
 - **Targeted research:** answer factual known unknowns from primary sources or the repository.
-- **Interview:** ask one decision-changing question at a time. Explain briefly what the answer will change.
+- **Interview:** ask one decision-changing question at a time (cap at the top 3 to 5 unless the user wants to go deeper). Explain briefly what the answer will change.
 - **Prototype or variants:** expose tacit preferences with cheap, disposable alternatives before wiring real behavior. Prefer clearly different directions over cosmetic variations.
 - **Reference comparison:** examine source code, products, documents, screenshots, or examples that embody the desired semantics.
 - **Small experiment:** test a risky assumption in isolation before committing to the full design.
@@ -76,4 +76,4 @@ Done when all five sections are filled and the next action is a single named ste
 
 ## Once work starts
 
-Discovery during implementation, closing the loop afterwards, and the prompt patterns the user can reach for are in [`IMPLEMENTATION.md`](IMPLEMENTATION.md). Read it as soon as the checkpoint turns into work.
+Discovery during implementation, closing the loop afterwards, and the prompt patterns the user can reach for are in [`IMPLEMENTATION.md`](IMPLEMENTATION.md). Read it as soon as the checkpoint turns into work. If `IMPLEMENTATION.md` is not attached (plain-text chat), track only assumption-breaking discoveries during execution and summarize resolved vs. open unknowns at handoff.

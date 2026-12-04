@@ -1,4 +1,4 @@
-# Discover Unknowns — during and after implementation
+# Discover Unknowns: during and after implementation
 
 Reached from [`SKILL.md`](SKILL.md) as soon as the decision-ready checkpoint turns into actual work.
 

@@ -54,6 +54,7 @@ Once the checkpoint turns into actual work, the agent loads [`IMPLEMENTATION.md`
 - [`SKILL.md`](./SKILL.md) - core discovery protocol and checkpoint template
 - [`IMPLEMENTATION.md`](./IMPLEMENTATION.md) - during-implementation notes, post-work loop closure, and reusable prompt patterns
 - [`agents/openai.yaml`](./agents/openai.yaml) - metadata for OpenAI Codex compatibility
+- [`LICENSE`](./LICENSE) - MIT license
 
 ---
 
@@ -83,6 +84,18 @@ Copy [`SKILL.md`](./SKILL.md) (and optionally [`IMPLEMENTATION.md`](./IMPLEMENTA
 - *"Use `discover-unknowns` in Deep mode on this cross-file refactor and give me a checkpoint before touching code."*
 - *"Run a blindspot pass. Inspect the repo first and only ask questions whose answers change the architecture."*
 - *"Show 3 clearly different disposable prototypes so I can spot my tacit preferences before we wire real behavior."*
+
+---
+
+## Related Skills
+
+Part of a small set of composable thinking skills adapted from Anthropic engineers' field notes:
+
+| Skill | Question It Answers | Inspired By |
+| :--- | :--- | :--- |
+| [**`often-wrong`**](https://github.com/pashcpp/often-wrong) | Am I solving the right problem simply? | Boris Cherny |
+| [**`discover-unknowns`**](https://github.com/pashcpp/discover-unknowns) | What don't I see before work gets expensive? | Thariq Shihipar |
+| [**`be-ambitious`**](https://github.com/pashcpp/be-ambitious) | Did I set the ceiling too low on outcome, rigor, or method? | Felix Rieseberg |
 
 ---
 
